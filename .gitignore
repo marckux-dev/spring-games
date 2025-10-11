@@ -1,0 +1,98 @@
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# ========================================
+# Java / Spring Boot
+# ========================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Gradle (if ever used)
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Logs and temporary files
+*.log
+*.tmp
+*.out
+hs_err_pid*
+replay_pid*
+
+# ========================================
+# IDEs and Editors
+# ========================================
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# ========================================
+# Neovim / Vim
+# ========================================
+*.swp
+*.swo
+*.swm
+*.swn
+*.un~
+.session
+.netrwhist
+
+# Lazy.nvim and Mason (optional caches)
+# Comment out if you want to version your config.
+~/.local/share/nvim/
+~/.cache/nvim/
+.mason/
+.lazy/
+
+# ========================================
+# OS-specific junk
+# ========================================
+.DS_Store
+Thumbs.db
+
