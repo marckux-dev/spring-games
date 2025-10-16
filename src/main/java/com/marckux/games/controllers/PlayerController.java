@@ -33,30 +33,27 @@ public class PlayerController {
   @GetMapping("/{id}")
   public ResponseEntity<Player> findById(@PathVariable Long id) {
     Player player = this.playerService.findById(id)
-      .orElseThrow(() -> new ResourceNotFoundException("Player not found with id " + id))
-    ;
+        .orElseThrow(() -> new ResourceNotFoundException("Player not found with id " + id));
     return ResponseEntity.ok(player);
   }
 
   @PostMapping("/")
   public ResponseEntity<Player> save(@RequestBody Player playerData) {
     return ResponseEntity
-      .status(HttpStatus.CREATED)
-      .body(this.playerService.save(playerData))
-    ;
+        .status(HttpStatus.CREATED)
+        .body(this.playerService.save(playerData));
   }
 
   @PatchMapping("/{id}")
   public ResponseEntity<Player> update(@PathVariable Long id, @RequestBody Player playerData) {
     Player player = this.playerService.update(id, playerData)
-      .orElseThrow(() -> new ResourceNotFoundException("Player not found with id " + id))
-    ;
+        .orElseThrow(() -> new ResourceNotFoundException("Player not found with id " + id));
     return ResponseEntity.ok(player);
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<void> delete(@PathVariable Long id) {
-    this.playerService.deleteById(id);
+  public ResponseEntity<Void> delete(@PathVariable Long id) {
+    playerService.deleteById(id);
     return ResponseEntity.noContent().build();
   }
 
