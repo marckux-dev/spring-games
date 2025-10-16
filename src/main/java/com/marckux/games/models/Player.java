@@ -2,12 +2,15 @@
 
 package com.marckux.games.models;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-
+import lombok.Builder;
+import lombok.ToString;
 import jakarta.persistence.*;
 
 @Entity
@@ -15,6 +18,8 @@ import jakarta.persistence.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table( name = "players" )
+@Builder
+@ToString
 public class Player {
 
   @Id
@@ -33,7 +38,7 @@ public class Player {
     joinColumns = @JoinColumn( name = "player_id" ),
     inverseJoinColumns = @JoinColumn( name = "game_id" )
   )
-  private Set<Game> games = new HashSet<Game>();
+  private List<Game> games = new ArrayList<Game>();
 
   public Player(Long id, String name, String email, Integer age) {
     this.id = id;

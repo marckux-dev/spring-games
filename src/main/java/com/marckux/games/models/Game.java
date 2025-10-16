@@ -1,12 +1,13 @@
 
 package com.marckux.games.models;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
 import lombok.Data;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.NoArgsConstructor;
-
+import lombok.ToString;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,6 +15,8 @@ import jakarta.persistence.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table( name = "games" )
+@Builder
+@ToString
 public class Game {
 
   @Id
@@ -27,7 +30,7 @@ public class Game {
   private Integer pegi;
 
   @ManyToMany ( mappedBy = "games")
-  private Set<Player> players = new HashSet<Player>();
+  private List<Player> players = new ArrayList<Player>();
 
   public Game(Long id, String title, String platform, Integer pegi) {
     this.id = id;

@@ -1,5 +1,6 @@
 package com.marckux.games.services;
 
+import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,10 @@ public class GameServiceImpl implements GameService {
 
   public GameServiceImpl( GameRepository gameRepository ) {
     this.gameRepository = gameRepository; 
+  }
+
+  public List<Game> findAll() {
+    return this.gameRepository.findAll();
   }
 
   public Optional<Game> findById(Long id) {
