@@ -30,6 +30,7 @@ public class Game {
   private Integer pegi;
 
   @ManyToMany ( mappedBy = "games")
+  @Builder.Default
   private List<Player> players = new ArrayList<Player>();
 
   public Game(Long id, String title, String platform, Integer pegi) {
@@ -37,6 +38,7 @@ public class Game {
     this.title = title;
     this.platform = platform;
     this.pegi = pegi;
+    this.players = new ArrayList<Player>();
   }
 
 }

@@ -71,9 +71,9 @@ public class PlayerRepositoryTest {
       assertThat(reloaded.getGames())
         .singleElement()
         .satisfies(g ->{
-          assertThat(g.getId()).isEqualTo(g.getId());
-          assertThat(g.getTitle()).isEqualTo(g.getTitle());
-          assertThat(g.getPlatform()).isEqualTo(g.getPlatform());
+          assertThat(g.getId()).isEqualTo(game.getId());
+          assertThat(g.getTitle()).isEqualTo(game.getTitle());
+          assertThat(g.getPlatform()).isEqualTo(game.getPlatform());
         });
     }
   }

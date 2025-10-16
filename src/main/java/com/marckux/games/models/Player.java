@@ -38,6 +38,7 @@ public class Player {
     joinColumns = @JoinColumn( name = "player_id" ),
     inverseJoinColumns = @JoinColumn( name = "game_id" )
   )
+  @Builder.Default
   private List<Game> games = new ArrayList<Game>();
 
   public Player(Long id, String name, String email, Integer age) {
@@ -45,6 +46,7 @@ public class Player {
     this.name = name;
     this.email = email;
     this.age = age;
+    this.games = new ArrayList<Game>();
   }
 
   public void addGame (Game game) {
